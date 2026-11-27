@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpöge–Claude 关于黎曼猜想的论证 · 15</title>
+<style>
+:root { --ink:#1b1b1f; --muted:#5b6470; --rule:#d8dee6; --thm:#1f4e79; --thm-bg:#f2f7fc;
+        --proof:#8a94a3; --bg:#fdfdfc; }
+* { box-sizing: border-box; }
+body { margin:0; padding:0 0 90px; color:var(--ink); background:var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Heiti SC', sans-serif;
+  font-size:17px; line-height:1.85; -webkit-text-size-adjust:100%; }
+main { max-width: 780px; margin: 0 auto; padding: 10px 16px 0; }
+h1 { font-size:1.5em; line-height:1.4; margin:.2em 0 .3em; }
+h2.sec { font-size:1.24em; margin:2em 0 .7em; padding-bottom:.25em; border-bottom:1.5px solid var(--rule); color:#12314f; }
+h3 { font-size:1.08em; margin:1.7em 0 .5em; color:#24303d; }
+h4 { font-size:1em; margin:1.3em 0 .4em; color:#33414f; }
+p { margin:.7em 0; text-align:justify; }
+.cover { padding: 26px 0 18px; border-bottom:2px solid var(--rule); }
+.cover h1 { font-size:1.62em; }
+.cover .sub { color:var(--muted); font-size:.95em; margin:.2em 0 .6em; }
+.cover .meta { color:var(--muted); font-size:.9em; line-height:1.7; }
+.badge { display:inline-block; font-size:.78em; color:var(--thm); background:var(--thm-bg);
+  border:1px solid #cfe0f0; border-radius:999px; padding:1px 10px; margin:0 6px 8px 0; }
+.abs { background:#f7f7f5; border:1px solid var(--rule); border-radius:8px; padding:12px 15px; margin:18px 0; }
+.abs h2 { font-size:1.02em; margin:.1em 0 .5em; border:0; }
+.thm { margin:16px 0; padding:9px 14px; border-radius:6px; border-left:4px solid var(--thm); background:var(--thm-bg); }
+.thm p { margin:.2em 0; }
+.proof { margin:10px 0 18px; padding-left:14px; border-left:2px solid #e3e7ec; }
+.proof p { margin:.4em 0; }
+.proof strong:first-child { color:var(--muted); }
+.part { margin:34px 0 10px; padding:10px 0 8px; border-top:2px solid #12314f; border-bottom:1px solid var(--rule);
+  font-size:1.3em; font-weight:700; color:#12314f; }
+.part .pnum { display:block; font-size:.62em; font-weight:600; letter-spacing:.12em; color:var(--muted); margin-bottom:2px; }
+.appendix { margin:30px 0 6px; font-size:1.1em; font-weight:700; letter-spacing:.3em; color:#12314f; }
+.eq { overflow-x:auto; overflow-y:hidden; margin:14px 0; }
+.eq mjx-container[display='true'] { margin:0; }
+.hyptable { margin:16px 0; padding:10px 14px; background:#f8f9fb; border:1px solid var(--rule); border-radius:8px; font-size:.96em; }
+.hyptable ul { margin:.2em 0; padding-left:1.1em; }
+.hyptable li { margin:.5em 0; }
+ul { padding-left:1.4em; }
+li { margin:.3em 0; }
+a { color:#1a5fb4; text-decoration:none; word-break:break-word; }
+.refs { font-size:.92em; padding-left:1.6em; }
+.refs li { margin:.5em 0; }
+.note { font-size:.88em; color:var(--muted); background:#fafafa; border:1px dashed var(--rule);
+  border-radius:8px; padding:10px 13px; margin:16px 0; }
+nav { display:flex; gap:10px; align-items:center; justify-content:space-between;
+  max-width:780px; margin:0 auto; padding:10px 16px; font-size:.9em; color:var(--muted); }
+nav a { padding:6px 10px; border:1px solid var(--rule); border-radius:8px; background:#fff; }
+nav .sp { flex:1; }
+.toc { font-size:.97em; }
+.toc .lvl2 { font-weight:700; margin:1.05em 0 .25em; }
+.toc .lvl3 { margin:.12em 0 .12em 1.2em; color:#33414f; font-size:.95em; }
+.foot { max-width:780px; margin:30px auto 0; padding:14px 16px 0; border-top:1px solid var(--rule);
+  color:var(--muted); font-size:.85em; }
+@media (max-width:520px) { body { font-size:16px; } main { padding:6px 12px 0; }
+  h1 { font-size:1.36em; } .cover h1 { font-size:1.42em; } }
+mjx-container[jax="SVG"] { direction: ltr; display: inline-block; }
+mjx-container[jax="SVG"] > svg { overflow: visible; min-height: 1px; min-width: 1px; }
+mjx-container[jax="SVG"][display="true"] { display: block; text-align: center; margin: .4em 0; }
+mjx-container[jax="SVG"][display="true"] svg { max-width: 100%; }
+</style>
+</head>
+<body>
+<nav><a href="p14.html">← 上一页</a><span class="sp"></span><a href="index.html">目录</a><span class="sp"></span><span></span></nav>
+<main><h2 id="h87-来源与整理" class="sec">来源与整理</h2>
+<p>Levent Alpöge 与 Claude 一起发展出原始论证 [2]。Luke Sernau、Anthropic 的同事以及 Claude 制作了本文所用的可读版本。该仓库把形式文本与随附文档的撰写归功于 Claude，把改写工作归功于 Anthropic 的合作者 [28]。Jimmie Adriazola 的早期手稿重建了最初的推导 [29]。Zhang、Slijepčević 与 Rubinstein 给出了进一步的叙述 [3,4,5]。</p>
+<p>Kimi 协助了初步重建。OpenAI Codex 起草了解析部分的论述，并把它与所指出的源码声明作了比对。ChatGPT 起草、比对并修订了关于短形式、扩散与行列式下界的三个小节及其综合。短形式的论述还取自更早的一份工作稿。</p>
+<p>算术部分的工作稿包含对局部框架、矩、上同调与周期论证的进一步 AI 辅助重建。§D.5 中的大素数界使用了精化的 Coates–Sinnott 定理 [20]；§F.1 使用了定酉质量公式（definite unitary mass formula）[22]。指向形式源码的超链接记录了构造的来源。本稿的算术断言仅限于从所述假设出发的推导。</p>
+<ol class="refs"><li id="ref1">S. A. Stepanov. “On the number of points of a hyperelliptic curve over a finite prime field”. In: Mathematics of the USSR-Izvestiya 3(5) (1969), 1103–1114. DOI: 10.1070/IM1969v003n05ABEH000834.</li><li id="ref2">Levent Alpöge. [Untitled note on the Riemann hypothesis]. 2026. URL: &lt;https://alpo.ge/remark.pdf&gt;.</li><li id="ref3">Robin Zhang. A preliminary note on Alpöge's proposed proof of the generalized Riemann hypothesis. Hexagon 2611.00809, version 2. 2026. URL: &lt;https://hexagonmath.org/2611.00809v2&gt;.</li><li id="ref4">Siniša Slijepčević. Outline of Alpöge's proof of the generalised Riemann hypothesis. Hexagon 2611.00812, version 1. 2026. URL: &lt;https://hexagonmath.org/2611.00812v1&gt;.</li><li id="ref5">Michael Rubinstein. Alpöge/Claude proof of the Generalized Riemann Hypothesis. 2026. URL: &lt;https://www.math.uwaterloo.ca/ mrubinst/alpoge_claude_grh/&gt;.</li><li id="ref6">Hugh L. Montgomery, Robert C. Vaughan. Multiplicative Number Theory I. Classical Theory. Cambridge University Press, 2006. DOI: 10.1017/CBO9780511618314.</li><li id="ref7">David Vernon Widder. The Laplace Transform. Princeton Mathematical Series 6, Princeton University Press, 1941. URL: &lt;https://press.princeton.edu/books/hardcover/9780691653693/laplace-transform&gt;.</li><li id="ref8">F. A. Behrend. “On Sets of Integers Which Contain No Three Terms in Arithmetical Progression”. In: Proceedings of the National Academy of Sciences 32 (1946), 331–332. DOI: 10.1073/pnas.32.12.331.</li><li id="ref9">Russell Brown. Lecture notes: harmonic analysis. University of Kentucky, 2001. URL: &lt;https://www.ms.uky.edu/ rbrown/courses/ma773/notes.pdf&gt;.</li><li id="ref10">Wojciech Banaszczyk. “New bounds in some transference theorems in the geometry of numbers”. In: Mathematische Annalen 296 (1993), 625–635. DOI: 10.1007/BF01445125.</li><li id="ref11">J. A. Green. “The characters of the finite general linear groups”. In: Transactions of the American Mathematical Society 80 (1955), 402–447. DOI: 10.1090/S0002-9947-1955-0072878-2.</li><li id="ref12">William Fulton, Joe Harris. Representation Theory: A First Course. Graduate Texts in Mathematics 129, Springer, 1991. DOI: 10.1007/978-1-4612-0979-9.</li><li id="ref13">Wee Teck Gan, Yannan Qiu, Shuichiro Takeda. “The regularized Siegel–Weil formula (the second term identity) and the Rallis inner product formula”. In: Inventiones Mathematicae 198 (2014), 739–831. DOI: 10.1007/s00222-014-0509-0.</li><li id="ref14">Winfried Bruns, Udo Vetter. Determinantal Rings. Lecture Notes in Mathematics 1327, Springer, 1988. DOI: 10.1007/BFb0080378.</li><li id="ref15">Avraham Aizenbud, Dmitry Gourevitch, Stephen Rallis, Gérard Schiffmann. “Multiplicity one theorems”. In: Annals of Mathematics 172 (2010), 1407–1434. DOI: 10.4007/annals.2010.172.1407.</li><li id="ref16">André Weil. “Sur certains groupes d'opérateurs unitaires”. In: Acta Mathematica 111 (1964), 143–211. DOI: 10.1007/BF02391012.</li><li id="ref17">J. S. Milne. Class Field Theory. Course notes, version 4.03. 2020. URL: &lt;https://jmilne.org/math/CourseNotes/CFT.pdf&gt;.</li><li id="ref18">Lawrence C. Washington. Introduction to Cyclotomic Fields. 2 ed., Springer, 1997. DOI: 10.1007/978-1-4612-1934-7.</li><li id="ref19">J. S. Milne. Arithmetic Duality Theorems. 2 ed., BookSurge, 2006. URL: &lt;https://www.jmilne.org/math/Books/ADTnot.pdf&gt;.</li><li id="ref20">Cornelius Greither, Cristian D. Popescu. “An Equivariant Main Conjecture in Iwasawa theory and applications”. In: Journal of Algebraic Geometry 24 (2015), 629–692. DOI: 10.1090/jag/635. arXiv: 1103.3069.</li><li id="ref21">Bruce Ferrero, Lawrence C. Washington. “The Iwasawa invariant <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.65ex;" xmlns="http://www.w3.org/2000/svg" width="2.357ex" height="1.65ex" role="img" focusable="false" viewBox="0 -442 1041.7 729.2"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D707" d="M58 -216Q44 -216 34 -208T23 -186Q23 -176 96 116T173 414Q186 442 219 442Q231 441 239 435T249 423T251 413Q251 401 220 279T187 142Q185 131 185 107V99Q185 26 252 26Q261 26 270 27T287 31T302 38T315 45T327 55T338 65T348 77T356 88T365 100L372 110L408 253Q444 395 448 404Q461 431 491 431Q504 431 512 424T523 412T525 402L449 84Q448 79 448 68Q448 43 455 35T476 26Q485 27 496 35Q517 55 537 131Q543 151 547 152Q549 153 557 153H561Q580 153 580 144Q580 138 575 117T555 63T523 13Q510 0 491 -8Q483 -10 467 -10Q446 -10 429 -4T402 11T385 29T376 44T374 51L368 45Q362 39 350 30T324 12T288 -4T246 -11Q199 -11 153 12L129 -85Q108 -167 104 -180T92 -202Q76 -216 58 -216Z"></path></g><g data-mml-node="mi" transform="translate(636,-150) scale(0.707)"><path data-c="1D45D" d="M23 287Q24 290 25 295T30 317T40 348T55 381T75 411T101 433T134 442Q209 442 230 378L240 387Q302 442 358 442Q423 442 460 395T497 281Q497 173 421 82T249 -10Q227 -10 210 -4Q199 1 187 11T168 28L161 36Q160 35 139 -51T118 -138Q118 -144 126 -145T163 -148H188Q194 -155 194 -157T191 -175Q188 -187 185 -190T172 -194Q170 -194 161 -194T127 -193T65 -192Q-5 -192 -24 -194H-32Q-39 -187 -39 -183Q-37 -156 -26 -148H-6Q28 -147 33 -136Q36 -130 94 103T155 350Q156 355 156 364Q156 405 131 405Q109 405 94 377T71 316T59 280Q57 278 43 278H29Q23 284 23 287ZM178 102Q200 26 252 26Q282 26 310 49T356 107Q374 141 392 215T411 325V331Q411 405 350 405Q339 405 328 402T306 393T286 380T269 365T254 350T243 336T235 326L232 322Q232 321 229 308T218 264T204 212Q178 106 178 102Z"></path></g></g></g></g></svg></mjx-container> vanishes for abelian number fields”. In: Annals of Mathematics 109 (1979), 377–395. DOI: 10.2307/1971116.</li><li id="ref22">Wee Teck Gan, Jonathan P. Hanke, Jiu-Kang Yu. “On an exact mass formula of Shimura”. In: Duke Mathematical Journal 107 (2001), 103–133. DOI: 10.1215/S0012-7094-01-10716-3.</li><li id="ref23">J. T. Tate. “Fourier Analysis in Number Fields and Hecke's Zeta-Functions”. In: J. W. S. Cassels, A. Fröhlich (eds.), Algebraic Number Theory, 305–347 (1967). Thompson Book Company.</li><li id="ref24">Dipendra Prasad. “The space of degenerate Whittaker models for general linear groups over a finite field”. In: International Mathematics Research Notices(11) (2000), 579–595. DOI: 10.1155/S1073792800000313.</li><li id="ref25">J. S. Milne. Algebraic Number Theory. Course notes, version 3.08. 2020. URL: &lt;https://www.jmilne.org/math/CourseNotes/ANT.pdf&gt;.</li><li id="ref26">Alexander Smith. Galois cohomology and the Greenberg–Wiles formula: CRM minicourse. 2026. URL: &lt;https://www.asmith-math.org/CRMnotes.pdf&gt;.</li><li id="ref27">Spencer Bloch, Kazuya Kato. “<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.541ex" height="1.545ex" role="img" focusable="false" viewBox="0 -683 681 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D43F" d="M228 637Q194 637 192 641Q191 643 191 649Q191 673 202 682Q204 683 217 683Q271 680 344 680Q485 680 506 683H518Q524 677 524 674T522 656Q517 641 513 637H475Q406 636 394 628Q387 624 380 600T313 336Q297 271 279 198T252 88L243 52Q243 48 252 48T311 46H328Q360 46 379 47T428 54T478 72T522 106T564 161Q580 191 594 228T611 270Q616 273 628 273H641Q647 264 647 262T627 203T583 83T557 9Q555 4 553 3T537 0T494 -1Q483 -1 418 -1T294 0H116Q32 0 32 10Q32 17 34 24Q39 43 44 45Q48 46 59 46H65Q92 46 125 49Q139 52 144 61Q147 65 216 339T285 628Q285 635 228 637Z"></path></g></g></g></svg></mjx-container>-Functions and Tamagawa Numbers of Motives”. In: The Grothendieck Festschrift, Volume I, 333–400 (1990). Birkhäuser. DOI: 10.1007/978-0-8176-4574-8_9.</li><li id="ref28">Luke Sernau, 等. The Generalized Riemann Hypothesis for Dirichlet <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.541ex" height="1.545ex" role="img" focusable="false" viewBox="0 -683 681 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D43F" d="M228 637Q194 637 192 641Q191 643 191 649Q191 673 202 682Q204 683 217 683Q271 680 344 680Q485 680 506 683H518Q524 677 524 674T522 656Q517 641 513 637H475Q406 636 394 628Q387 624 380 600T313 336Q297 271 279 198T252 88L243 52Q243 48 252 48T311 46H328Q360 46 379 47T428 54T478 72T522 106T564 161Q580 191 594 228T611 270Q616 273 628 273H641Q647 264 647 262T627 203T583 83T557 9Q555 4 553 3T537 0T494 -1Q483 -1 418 -1T294 0H116Q32 0 32 10Q32 17 34 24Q39 43 44 45Q48 46 59 46H65Q92 46 125 49Q139 52 144 61Q147 65 216 339T285 628Q285 635 228 637Z"></path></g></g></g></svg></mjx-container>-functions, in Lean 4. Readable edition, revision 72fead1. 2026. URL: &lt;https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh&gt;.</li><li id="ref29">Jimmie Adriazola. The Alpöge Proof of the Riemann Hypothesis. Earlier reconstruction, revision 9eefc08. 2026. URL: &lt;https://github.com/jimjamzola/RH-Alpoge-Reconstruction/tree/9eefc08b0819728d4dd2ef0568b49a61251af111/manuscript&gt;.</li></ol></main>
+<nav><a href="p14.html">← 上一页</a><span class="sp"></span><a href="index.html">目录</a><span class="sp"></span><span></span></nav>
+<div class="foot">Alpöge–Claude 关于黎曼猜想的论证 · 中文翻译 · 第 15 / 15 页</div>
+</body>
+</html>
